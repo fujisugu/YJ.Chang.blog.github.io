@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: '吉他課程｜張永傑',
-  description: '歌曲 Intro 練習、刷法圖解與示範影片。',
+  description: '歌曲 Intro 練習、刷法圖解與示範影片，以及第 5 堂曲風探索與歌曲聆聽。',
 };
 
 const songs = [
@@ -61,18 +61,102 @@ const lessons = [
   },
 ];
 
+// 第 5 堂：修改曲風與新增歌曲時，編輯以下兩組資料即可。
+const musicStyles = [
+  {
+    "title": "Blues Rock｜藍調搖滾",
+    "description": "本堂列入曲風認識清單，相關技巧與示範歌曲留待後續課堂補充。"
+  },
+  {
+    "title": "Rock / Punk｜搖滾與龐克",
+    "description": "從和弦、刷奏與段落變化，聽出直接有力的節奏，以及吉他如何帶動歌曲情緒。"
+  },
+  {
+    "title": "Funk / Disco",
+    "description": "注意反拍、切分音與左手悶音，感受電吉他像打擊樂器一樣推動節奏。"
+  },
+  {
+    "title": "City Pop / R&B",
+    "description": "留意七和弦、分解和弦與節奏裝飾，聽聽和弦色彩以及樂器之間的空間。"
+  },
+  {
+    "title": "Dream Pop / Shoegaze",
+    "description": "留意延音、反覆樂句、空間效果與層層堆疊的吉他聲響，感受整體氛圍。"
+  }
+];
+
+// 尚未提供指定影片網址；url 填入網址後，按鈕會自動改為直接聆聽。
+const listeningSongs = [
+  {
+    "artist": "庸俗救星 Vulgar Savior",
+    "title": "夢醒時分 Dream to Awakening",
+    "category": "Funk 聆聽",
+    "focus": "注意前奏的節奏律動，聽聽切音與音符之間的空隙。",
+    "url": null
+  },
+  {
+    "artist": "落日飛車 Sunset Rollercoaster",
+    "title": "My Jinji",
+    "category": "City Pop / R&B 聆聽",
+    "focus": "聽聽溫暖的吉他音色、和弦色彩，以及吉他與其他樂器如何搭配。",
+    "url": null
+  },
+  {
+    "artist": "溫蒂漫步 Wendy Wander",
+    "title": "我想和你一起",
+    "category": "氛圍與律動",
+    "focus": "留意空間感與反覆樂句，也試著找出講義提到的 Funk 律動元素。",
+    "url": null
+  },
+  {
+    "artist": "告五人",
+    "title": "披星戴月的想你",
+    "category": "流行歌曲中的電吉他",
+    "focus": "觀察吉他如何配合主唱，在不同段落中與其他樂器堆疊層次。",
+    "url": null
+  },
+  {
+    "artist": "草東沒有派對",
+    "title": "山海",
+    "category": "Alternative Rock 聆聽",
+    "focus": "比較較安靜與較強烈的段落，聽聽彈法與力度如何帶動情緒。",
+    "url": null
+  },
+  {
+    "artist": "周杰倫",
+    "title": "一路向北",
+    "category": "Pop Rock 聆聽",
+    "focus": "留意吉他如何配合歌曲推進，並在不同段落調整存在感。",
+    "url": null
+  },
+  {
+    "artist": "粗大Band",
+    "title": "抱歉我不是那麼完美",
+    "category": "Riff 與刷奏",
+    "focus": "注意反覆出現的 Riff 與直接有力的刷奏，聽聽簡單的素材如何組成歌曲層次。",
+    "url": null
+  },
+  {
+    "artist": "怕胖團",
+    "title": "月旁月光",
+    "category": "龐克與編曲層次",
+    "focus": "以講義提到的融合編曲為方向，留意吉他之外的聲音如何一起堆疊歌曲層次。",
+    "url": null
+  }
+];
+
 export default function GuitarCourse() {
   return (
     <div className="min-h-screen bg-[#121212] font-sans text-[#e0e0e0]">
       {/* 頂部導覽 */}
-      <header className="border-b-2 border-[#9b59b6] bg-[#1e1e1e]">
+      <header className="border-b-2 border-[#1e3a5f] bg-[#1e1e1e]">
         <nav
           aria-label="課程導覽"
           className="mx-auto flex max-w-[900px] flex-wrap items-center justify-between gap-4 px-5 py-5"
         >
           <Link
             href="/"
-            className="text-sm text-gray-300 transition-colors hover:text-[#9b59b6]"
+            className="text-sm text-gray-300 transition-colors hover:text-[#1e3a5f]"
           >
             ← 返回首頁
           </Link>
@@ -80,15 +164,21 @@ export default function GuitarCourse() {
           <div className="flex flex-wrap gap-5 text-sm">
             <a
               href="#songs"
-              className="transition-colors hover:text-[#9b59b6]"
+              className="transition-colors hover:text-[#1e3a5f]"
             >
               講義歌曲
             </a>
             <a
               href="#strumming"
-              className="transition-colors hover:text-[#9b59b6]"
+              className="transition-colors hover:text-[#1e3a5f]"
             >
               刷法教學
+            </a>
+            <a
+              href="#lesson-5"
+              className="transition-colors hover:text-[#1e3a5f]"
+            >
+             曲風與歌曲
             </a>
           </div>
         </nav>
@@ -97,7 +187,7 @@ export default function GuitarCourse() {
       <main className="mx-auto max-w-[900px] space-y-14 px-5 py-10 sm:py-14">
         {/* 頁面介紹 */}
         <section>
-          <p className="mb-3 text-sm font-semibold tracking-widest text-[#9b59b6]">
+          <p className="mb-3 text-sm font-semibold tracking-widest text-[#1e3a5f]">
             GUITAR LESSONS
           </p>
           <h1 className="mb-4 text-3xl font-bold text-white sm:text-4xl">
@@ -111,7 +201,7 @@ export default function GuitarCourse() {
 
         {/* 第一項：講義歌曲 */}
         <section id="songs" className="scroll-mt-6">
-          <h2 className="mb-3 text-2xl font-bold text-[#9b59b6]">
+          <h2 className="mb-3 text-2xl font-bold text-[#1e3a5f]">
             01 · 講義歌曲
           </h2>
           <p className="mb-6 leading-7 text-gray-400">
@@ -129,7 +219,7 @@ export default function GuitarCourse() {
                   <p className="text-sm text-gray-400">
                     {song.artist}
                   </p>
-                  <span className="shrink-0 rounded-full bg-[#9b59b6]/15 px-3 py-1 text-xs text-[#c99cdb]">
+                  <span className="shrink-0 rounded-full bg-[#1e3a5f]/15 px-3 py-1 text-xs text-[#8faed1]">
                     Intro 練習
                   </span>
                 </div>
@@ -143,7 +233,7 @@ export default function GuitarCourse() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`在 YouTube 開啟 ${song.artist}〈${song.title}〉（新分頁）`}
-                  className="mt-auto self-start text-sm text-[#c99cdb] underline-offset-4 hover:underline"
+                  className="mt-auto self-start text-sm text-[#8faed1] underline-offset-4 hover:underline"
                 >
                   前往 YouTube 聆聽 ↗
                 </a>
@@ -154,7 +244,7 @@ export default function GuitarCourse() {
 
         {/* 第二項：刷法圖文與影片 */}
         <section id="strumming" className="scroll-mt-6">
-          <h2 className="mb-3 text-2xl font-bold text-[#9b59b6]">
+          <h2 className="mb-3 text-2xl font-bold text-[#1e3a5f]">
             02 · 刷法圖文與影片
           </h2>
           <p className="mb-6 leading-7 text-gray-400">
@@ -169,7 +259,7 @@ export default function GuitarCourse() {
               >
                 <div className="p-5 sm:p-6">
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#9b59b6]/20 text-sm font-bold text-[#c99cdb]">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1e3a5f]/20 text-sm font-bold text-[#8faed1]">
                       {lesson.number}
                     </span>
                     <h3 className="text-xl font-semibold text-white">
@@ -224,19 +314,98 @@ export default function GuitarCourse() {
                         href={lesson.video}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-3 inline-block text-sm text-[#c99cdb] underline-offset-4 hover:underline"
+                        className="mt-3 inline-block text-sm text-[#8faed1] underline-offset-4 hover:underline"
                       >
                         無法播放？另開影片 ↗
                       </a>
                     </div>
                   </div>
 
-                  <p className="mt-5 rounded-lg bg-[#9b59b6]/10 px-4 py-3 text-sm leading-7 text-[#d8b9e5]">
+                  <p className="mt-5 rounded-lg bg-[#1e3a5f]/10 px-4 py-3 text-sm leading-7 text-[#b8cce4]">
                     {lesson.tip}
                   </p>
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        {/* 第三項：第 5 堂課程 */}
+        <section id="lesson-5" className="scroll-mt-6">
+          <h2 className="mb-3 text-2xl font-bold text-[#1e3a5f]">
+            03 · 曲風探索與歌曲聆聽
+          </h2>
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
+            <span className="rounded-full bg-[#1e3a5f]/15 px-3 py-1 text-[#8faed1]">
+              第 5 堂 · 練練練練
+            </span>
+            <time dateTime="2026-12-06" className="text-gray-400">
+              2026.12.06 新增
+            </time>
+          </div>
+          <p className="mb-6 leading-7 text-gray-400">
+            從不同曲風認識電吉他的角色，找出自己喜歡的聲音，
+            再把刷弦、切音與和弦變化放進歌曲裡。
+          </p>
+
+          <div className="mb-8 rounded-lg border border-[#333] bg-[#1e1e1e] p-5 sm:p-6">
+            <h3 className="mb-5 text-xl font-semibold text-white">
+              5.1 · 找到喜歡的曲風
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {musicStyles.map((style) => (
+                <div key={style.title} className="rounded-lg border border-[#333] bg-[#171717] p-4">
+                  <h4 className="mb-2 font-semibold text-[#b8cce4]">{style.title}</h4>
+                  <p className="text-sm leading-7 text-gray-300">{style.description}</p>
+                </div>
+              ))}
+            </div>
+            <p className="mt-5 rounded-lg bg-[#1e3a5f]/10 px-4 py-3 text-sm leading-7 text-[#b8cce4]">
+              曲風之間常會互相融合。以下分類是這堂課的聆聽切入點，
+              不代表一首歌只能屬於一種風格。
+            </p>
+          </div>
+
+          <h3 className="mb-3 text-xl font-semibold text-white">
+            5.2 · 實際歌曲：聽見吉他的角色
+          </h3>
+          <p className="mb-6 leading-7 text-gray-400">
+            先聆聽、再觀察，不必急著整首彈完。
+            留意吉他何時出現、如何配合主唱，以及主副歌的變化。
+          </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {listeningSongs.map((song) => (
+              <article key={`${song.artist}-${song.title}`} className="flex flex-col rounded-lg border border-[#333] bg-[#1e1e1e] p-5">
+                <span className="mb-4 self-start rounded-full bg-[#1e3a5f]/15 px-3 py-1 text-xs text-[#8faed1]">
+                  {song.category}
+                </span>
+                <p className="mb-2 text-sm text-gray-400">{song.artist}</p>
+                <h4 className="mb-3 text-xl font-semibold text-white">{song.title}</h4>
+                <p className="mb-5 text-sm leading-7 text-gray-300">{song.focus}</p>
+                <a
+                  href={song.url || `https://www.youtube.com/results?search_query=${encodeURIComponent(`${song.artist} ${song.title}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${song.url ? '聆聽' : '搜尋'} ${song.artist}〈${song.title}〉（新分頁）`}
+                  className="mt-auto self-start text-sm text-[#8faed1] underline-offset-4 hover:underline"
+                >
+                  {song.url ? '前往 YouTube 聆聽 ↗' : '在 YouTube 搜尋歌曲 ↗'}
+                </a>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-6 rounded-lg border border-[#333] bg-[#1e1e1e] p-5">
+            <h3 className="mb-2 text-lg font-semibold text-white">
+              複習 · MONGOL800〈小さな恋のうた〉
+            </h3>
+            <p className="mb-3 text-sm leading-7 text-gray-300">
+              這堂課也用這首歌介紹 Punk Rock。回到原本的歌曲區，
+              複習直接有力的和弦刷奏與穩定拍點。
+            </p>
+            <a href="#songs" className="text-sm text-[#8faed1] underline-offset-4 hover:underline">
+              返回講義歌曲 ↑
+            </a>
           </div>
         </section>
       </main>
